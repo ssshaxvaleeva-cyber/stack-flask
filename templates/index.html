@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack — Визуализация стека на Python</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">📚</span>
+                    StackEdu
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#theory">Теория</a></li>
+                        <li><a href="#visualization">Визуализация</a></li>
+                        <li><a href="#implementation">Реализация</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-background">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Стек (Stack) — интерактивная визуализация</h1>
+                    <p>Изучите структуру данных "стек" через интерактивную демонстрацию с полной реализацией на Python (Flask)</p>
+                    <div class="hero-buttons">
+                        <a href="#visualization" class="btn btn-primary">Начать изучение</a>
+                        <a href="#theory" class="btn btn-secondary">Узнать теорию</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="stack-animation">
+                        <div class="hero-stack-base"></div>
+                        <div class="stack-item item-1" data-value="5"></div>
+                        <div class="stack-item item-2" data-value="12"></div>
+                        <div class="stack-item item-3" data-value="8"></div>
+                        <div class="stack-item item-4" data-value="3"></div>
+                        <div class="stack-top">TOP</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="theory" class="theory">
+        <div class="container">
+            <h2>Что такое стек?</h2>
+            <div class="theory-content">
+                <div class="theory-text">
+                    <p><b>Стек (Stack)</b> — абстрактный тип данных, представляющий собой коллекцию элементов с двумя основными операциями:</p>
+                    <ul>
+                        <li><b>PUSH</b> — добавление элемента на вершину стека</li>
+                        <li><b>POP</b> — удаление элемента с вершины стека</li>
+                    </ul>
+                    <p>Стек работает по принципу <b>LIFO (Last In, First Out)</b> — «последним пришёл — первым ушёл».</p>
+                    <div class="principle-visual">
+                        <div class="lifo-diagram">
+                            <div class="in-out">
+                                <div class="in">Вход (PUSH)</div>
+                                <div class="arrow">↓</div>
+                                <div class="stack-visual">
+                                    <div class="stack-element">Элемент 3</div>
+                                    <div class="stack-element">Элемент 2</div>
+                                    <div class="stack-element">Элемент 1</div>
+                                </div>
+                                <div class="arrow">↑</div>
+                                <div class="out">Выход (POP)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="theory-image">
+                    <div class="image-placeholder">
+                        <div class="stack-illustration">
+                            <div class="stack-box">
+                                <div class="stack-element ill">Данные 4</div>
+                                <div class="stack-element ill">Данные 3</div>
+                                <div class="stack-element ill">Данные 2</div>
+                                <div class="stack-element ill">Данные 1</div>
+                            </div>
+                            <div class="stack-pointer">↑ TOP</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="visualization" class="visualization">
+        <div class="container">
+            <h2>Интерактивная визуализация стека</h2>
+            <p class="section-subtitle">Взаимодействуйте со стеком, добавляя и удаляя элементы</p>
+            
+            <div class="visualization-content">
+                <div class="stack-container">
+                    <div class="stack-visualization">
+                        <div class="stack" id="stack">
+                            <!-- Элементы стека добавляются через JS -->
+                        </div>
+                        <div class="stack-base">Основание стека</div>
+                    </div>
+                    <div class="stack-info">
+                        <div class="info-item">
+                            <span class="info-label">Размер стека:</span>
+                            <span id="stackSize">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Верхний элемент:</span>
+                            <span id="topElement">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Состояние:</span>
+                            <span id="stackState">Пустой</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <div class="input-group">
+                        <input type="text" id="valueInput" placeholder="Введите значение">
+                        <button id="pushBtn" class="btn-control btn-push">PUSH</button>
+                    </div>
+                    <div class="button-group">
+                        <button id="popBtn" class="btn-control btn-pop">POP</button>
+                        <button id="peekBtn" class="btn-control btn-peek">PEEK</button>
+                        <button id="clearBtn" class="btn-control btn-clear">Очистить</button>
+                    </div>
+                </div>
+                
+                <div class="operation-log">
+                    <h3>Журнал операций</h3>
+                    <div class="log-container" id="logContainer">
+                        <!-- Записи операций добавляются через JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="implementation" class="implementation">
+        <div class="container">
+            <h2>Реализация на Python</h2>
+            <p class="section-subtitle">Исходный код реализации стека на Python с использованием Flask</p>
+            
+            <div class="code-tabs">
+                <div class="tab-headers">
+                    <button class="tab-header active" data-tab="stack-class">Класс Stack</button>
+                    <button class="tab-header" data-tab="flask-routes">Flask маршруты</button>
+                    <button class="tab-header" data-tab="frontend-js">JavaScript (фронтенд)</button>
+                </div>
+                
+                <div class="tab-contents">
+                    <div class="tab-content active" id="stack-class">
+<pre><code>class Stack:
+    def __init__(self):
+        self.items = []
+    
+    def push(self, item):
+        """Добавляет элемент на вершину стека"""
+        self.items.append(item)
+    
+    def pop(self):
+        """Удаляет и возвращает элемент с вершины стека"""
+        if not self.is_empty():
+            return self.items.pop()
+        raise IndexError("Стек пуст")
+    
+    def peek(self):
+        """Возвращает верхний элемент без удаления"""
+        if not self.is_empty():
+            return self.items[-1]
+        return None
+    
+    def is_empty(self):
+        """Проверяет, пуст ли стек"""
+        return len(self.items) == 0
+    
+    def size(self):
+        """Возвращает размер стека"""
+        return len(self.items)
+    
+    def clear(self):
+        """Очищает стек"""
+        self.items = []</code></pre>
+                    </div>
+                    
+                    <div class="tab-content" id="flask-routes">
+<pre><code>from flask import Flask, jsonify, request, render_template
+from stack import Stack
+
+app = Flask(__name__)
+stack = Stack()
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+@app.route("/push", methods=["POST"])
+def push():
+    data = request.get_json()
+    value = data.get("value", "")
+    stack.push(value)
+    return jsonify({
+        "success": True,
+        "size": stack.size(),
+        "top": stack.peek()
+    })
+
+@app.route("/pop", methods=["POST"])
+def pop():
+    try:
+        value = stack.pop()
+        return jsonify({
+            "success": True,
+            "value": value,
+            "size": stack.size(),
+            "top": stack.peek()
+        })
+    except IndexError:
+        return jsonify({
+            "success": False,
+            "error": "Стек пуст"
+        }), 400
+
+@app.route("/peek", methods=["GET"])
+def peek():
+    return jsonify({
+        "success": True,
+        "value": stack.peek()
+    })
+
+@app.route("/clear", methods=["POST"])
+def clear():
+    stack.clear()
+    return jsonify({
+        "success": True,
+        "size": 0
+    })
+
+@app.route("/state", methods=["GET"])
+def state():
+    return jsonify({
+        "items": stack.items,
+        "size": stack.size(),
+        "top": stack.peek()
+    })
+
+if __name__ == "__main__":
+    app.run(debug=True)</code></pre>
+                    </div>
+                    
+                    <div class="tab-content" id="frontend-js">
+<pre><code>// См. файл static/script.js — здесь реализовано общение с Flask API
+// (PUSH, POP, PEEK, CLEAR, обновление визуализации и журнала)</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-icon">📚</span>
+                    StackEdu
+                </div>
+                <div class="footer-links">
+                    <a href="#theory">О проекте</a>
+                    <a href="#implementation">Исходный код</a>
+                    <a href="#visualization">Контакты</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                &copy;  2025 StackEdu — Шахвалеева София
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
